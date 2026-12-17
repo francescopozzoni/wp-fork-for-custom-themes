@@ -14,7 +14,7 @@
 		'.entry-content .wp-block-latest-posts > li',
 		'.entry-content .display-posts-listing > .listing-item',
 		'.entry-content .ultp-block-item',
-		'.search .site-main > article',
+		':is(.search, .archive, .blog) .site-main > article',
 		'.widget-area .widget',
 	].join( ',' );
 

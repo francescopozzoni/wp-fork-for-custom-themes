@@ -1059,7 +1059,7 @@ div.tickera_additional_info h3:before {
 	 */
 	.site-main > article > :not(.entry-header):not(.entry-content),
 	.site-main > :not(article):not(.page-header),
-	.search .site-main > article {
+	:is(.search, .archive, .blog) .site-main > article {
 		margin-left: var(--sfn-gutter) !important;
 		margin-right: var(--sfn-gutter) !important;
 	}

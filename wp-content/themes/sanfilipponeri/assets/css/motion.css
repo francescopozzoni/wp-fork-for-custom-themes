@@ -95,15 +95,15 @@
 	/* Schede degli articoli: anche la pressione al clic */
 	.entry-content .wp-block-latest-posts > li:active,
 	.entry-content .display-posts-listing:has(.excerpt) > .listing-item:active,
-	.search .site-main > article:active {
+	:is(.search, .archive, .blog) .site-main > article:active {
 		transform: translateY(0) scale(0.99);
 	}
 
-	.search .site-main > article {
+	:is(.search, .archive, .blog) .site-main > article {
 		transition: box-shadow 0.2s ease, transform 0.2s ease;
 	}
 
-	.search .site-main > article:hover {
+	:is(.search, .archive, .blog) .site-main > article:hover {
 		box-shadow: var(--sfn-shadow);
 		transform: translateY(-2px);
 	}

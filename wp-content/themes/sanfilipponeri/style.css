@@ -7,7 +7,7 @@ Description: Child theme di Twenty Twenty-One condiviso dai siti dell'Oratorio e
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Version: 3.13.4
+Version: 3.13.5
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: sanfilipponeri
@@ -422,7 +422,8 @@ a:hover,
 }
 
 /*
- * Risultati di ricerca: elenco di schede compatte.
+ * Risultati di ricerca, archivi (categorie, tag, date, autori) e pagina
+ * degli articoli: elenco di schede compatte, come il blocco "Ultimi articoli".
  */
 .search .search-result-count {
 	max-width: min(calc(var(--sfn-prose-width) + 3rem), var(--responsive--alignwide-width));
@@ -431,7 +432,7 @@ a:hover,
 	opacity: 0.85;
 }
 
-.search .site-main > article {
+:is(.search, .archive, .blog) .site-main > article {
 	max-width: min(calc(var(--sfn-prose-width) + 3rem), var(--responsive--alignwide-width));
 	margin: 0 auto 1rem;
 	padding: 1.25rem 1.5rem;
@@ -440,41 +441,41 @@ a:hover,
 	display: flow-root;
 }
 
-.search .site-main > article > *,
-.search .site-main > article .entry-title {
+:is(.search, .archive, .blog) .site-main > article > *,
+:is(.search, .archive, .blog) .site-main > article .entry-title {
 	max-width: none;
 	margin-left: 0;
 	margin-right: 0;
 }
 
-.search .site-main > article .entry-header {
+:is(.search, .archive, .blog) .site-main > article .entry-header {
 	margin: 0;
 	padding: 0;
 	border: 0;
 }
 
-.search .site-main > article .entry-title {
+:is(.search, .archive, .blog) .site-main > article .entry-title {
 	margin: 0;
 	font-size: var(--heading--font-size-h3);
 	line-height: var(--global--line-height-heading);
 }
 
-.search .site-main > article .entry-title a {
+:is(.search, .archive, .blog) .site-main > article .entry-title a {
 	text-decoration: none;
 }
 
-.search .site-main > article .entry-title a:hover,
-.search .site-main > article .entry-title a:focus {
+:is(.search, .archive, .blog) .site-main > article .entry-title a:hover,
+:is(.search, .archive, .blog) .site-main > article .entry-title a:focus {
 	text-decoration: underline;
 }
 
-.search .site-main > article .post-thumbnail {
+:is(.search, .archive, .blog) .site-main > article .post-thumbnail {
 	float: right;
 	width: 6rem;
 	margin: 0 0 0.5rem 1rem;
 }
 
-.search .site-main > article .post-thumbnail img {
+:is(.search, .archive, .blog) .site-main > article .post-thumbnail img {
 	width: 6rem;
 	height: 6rem;
 	margin: 0;
@@ -483,16 +484,16 @@ a:hover,
 	border-radius: 10px;
 }
 
-.search .site-main > article .post-thumbnail figcaption {
+:is(.search, .archive, .blog) .site-main > article .post-thumbnail figcaption {
 	display: none;
 }
 
-.search .site-main > article > .entry-content {
+:is(.search, .archive, .blog) .site-main > article > .entry-content {
 	margin-top: 0.5rem;
 	font-size: var(--global--font-size-sm);
 }
 
-.search .site-main > article > .entry-content p {
+:is(.search, .archive, .blog) .site-main > article > .entry-content p {
 	margin: 0;
 	display: -webkit-box;
 	-webkit-line-clamp: 3;
@@ -500,12 +501,12 @@ a:hover,
 	overflow: hidden;
 }
 
-.search .site-main > article > .entry-content:empty,
-.search .site-main > article > .entry-content p:empty {
+:is(.search, .archive, .blog) .site-main > article > .entry-content:empty,
+:is(.search, .archive, .blog) .site-main > article > .entry-content p:empty {
 	display: none;
 }
 
-.search .site-main > article > .entry-footer {
+:is(.search, .archive, .blog) .site-main > article > .entry-footer {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.25rem 1rem;
@@ -516,15 +517,37 @@ a:hover,
 	opacity: 0.85;
 }
 
-.search .site-main > article > .entry-footer:empty {
+:is(.search, .archive, .blog) .site-main > article > .entry-footer:empty {
 	display: none;
 }
 
-.search .site-main > article > .entry-footer > * {
+:is(.search, .archive, .blog) .site-main > article > .entry-footer > * {
 	margin: 0;
 }
 
-.search .pagination {
+/* "Continua a leggere": nascosto, tutta la scheda porta già all'articolo */
+:is(.search, .archive, .blog) .site-main > article .more-link {
+	display: none;
+}
+
+/* Tutta la scheda è cliccabile tramite il titolo; i link delle categorie restano sopra */
+:is(.search, .archive, .blog) .site-main > article {
+	position: relative;
+}
+
+:is(.search, .archive, .blog) .site-main > article .entry-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 14px;
+}
+
+:is(.search, .archive, .blog) .site-main > article > .entry-footer a {
+	position: relative;
+	z-index: 1;
+}
+
+:is(.search, .archive, .blog) .pagination {
 	max-width: min(calc(var(--sfn-prose-width) + 3rem), var(--responsive--alignwide-width));
 	border-top: 1px solid var(--sfn-color-border-soft);
 	margin-top: 2rem;
